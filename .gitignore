@@ -1,0 +1,13 @@
+node_modules/
+.env
+server/uploads/original/*
+server/uploads/frames/*
+server/uploads/exports/*
+!server/uploads/original/.gitkeep
+!server/uploads/frames/.gitkeep
+!server/uploads/exports/.gitkeep
+server/db/*.sqlite
+dist/
+client/dist/
+*.log
+.DS_Store

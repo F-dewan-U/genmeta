@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --glass-bg: rgba(15, 23, 42, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-hover: rgba(255, 255, 255, 0.05);
+    --brand-glow: 0 0 24px rgba(14, 165, 233, 0.25);
+    --accent-glow: 0 0 24px rgba(139, 92, 246, 0.25);
+    --scrollbar-thumb: rgba(255, 255, 255, 0.1);
+    --scrollbar-track: transparent;
+  }
+}
+
+@layer components {
+  /* ── Glass Cards ─────────────────────────────────────── */
+  .glass-card {
+    @apply rounded-2xl border;
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-200;
+  }
+  .glass-card-hover:hover {
+    background: rgba(15, 23, 42, 0.85);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  /* ── Buttons ─────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl font-display font-semibold text-sm
+           bg-brand-500 hover:bg-brand-400 text-white transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-surface-950
+           disabled:opacity-40 disabled:cursor-not-allowed;
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0);
+  }
+  .btn-primary:hover:not(:disabled) {
+    box-shadow: var(--brand-glow);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl font-display font-medium text-sm
+           border text-slate-300 hover:text-white transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-brand-500/50;
+    border-color: var(--glass-border);
+    background: var(--glass-hover);
+  }
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl font-display font-medium text-sm
+           bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400
+           hover:text-red-300 transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-slate-400
+           hover:text-white hover:bg-white/5 transition-all duration-150;
+  }
+
+  .btn-icon {
+    @apply p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/8 transition-all duration-150;
+  }
+
+  /* ── Inputs ──────────────────────────────────────────── */
+  .input-field {
+    @apply w-full px-3 py-2.5 rounded-xl text-sm text-white placeholder-slate-500
+           border transition-all duration-200 bg-white/5
+           focus:outline-none focus:ring-2 focus:ring-brand-500/50;
+    border-color: var(--glass-border);
+  }
+  .input-field:focus {
+    border-color: rgba(14, 165, 233, 0.4);
+    background: rgba(14, 165, 233, 0.04);
+  }
+
+  .textarea-field {
+    @apply input-field resize-none;
+    min-height: 80px;
+  }
+
+  /* ── Status Badges ───────────────────────────────────── */
+  .badge-ready { @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/25; }
+  .badge-warning { @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-400 border border-amber-500/25; }
+  .badge-error { @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-red-500/15 text-red-400 border border-red-500/25; }
+  .badge-info { @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-brand-500/15 text-brand-400 border border-brand-500/25; }
+  .badge-gray { @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-white/8 text-slate-400 border border-white/10; }
+
+  /* ── Section Labels ──────────────────────────────────── */
+  .section-label {
+    @apply text-xs font-display font-semibold uppercase tracking-widest text-slate-500;
+  }
+
+  /* ── Gradient Text ───────────────────────────────────── */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #a78bfa 100%);
+  }
+
+  /* ── Sidebar Nav Item ────────────────────────────────── */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-display font-medium
+           text-slate-400 hover:text-white transition-all duration-200 cursor-pointer;
+  }
+  .nav-item:hover { background: var(--glass-hover); }
+  .nav-item.active {
+    @apply text-white;
+    background: rgba(14, 165, 233, 0.12);
+    border-left: 2px solid #0ea5e9;
+  }
+
+  /* ── Progress Bar ────────────────────────────────────── */
+  .progress-bar-track {
+    @apply w-full h-1.5 rounded-full overflow-hidden;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .progress-bar-fill {
+    @apply h-full rounded-full transition-all duration-500;
+    background: linear-gradient(90deg, #0ea5e9, #8b5cf6);
+  }
+
+  /* ── Table ───────────────────────────────────────────── */
+  .data-table {
+    @apply w-full text-sm;
+  }
+  .data-table th {
+    @apply px-4 py-3 text-left text-xs font-display font-semibold uppercase tracking-wider text-slate-500;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .data-table td {
+    @apply px-4 py-3;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+  .data-table tr:hover td { background: rgba(255, 255, 255, 0.025); }
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* ── Background Mesh ─────────────────────────────────────── */
+.bg-mesh {
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(14, 165, 233, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 60% 80%, rgba(14, 165, 233, 0.04) 0%, transparent 50%);
+}
+
+/* ── Shimmer animation ───────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
+
+/* ── Dropzone ────────────────────────────────────────────── */
+.dropzone-active {
+  border-color: #0ea5e9 !important;
+  background: rgba(14, 165, 233, 0.06) !important;
+  box-shadow: 0 0 0 1px #0ea5e9, inset 0 0 32px rgba(14, 165, 233, 0.05);
+}
